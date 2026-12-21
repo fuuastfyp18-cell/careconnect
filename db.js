@@ -44,13 +44,13 @@ const A={
 /* ---------- Profile ---------- */
 const P={async get(){const u=await A.user();if(!u)return{};const m=u.meta||{};let p;
   if(sb){const r=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle();p=r.data||{}}else p=L.g(key('profile'),{});
-  return Object.assign({full_name:m.full_name,phone:m.phone,dob:m.dob,gender:m.gender,blood_type:'A+',organ_donor:'No',share_data:true},p,{email:u.email})},
+  Object.keys(p).forEach(k=>p[k]==null&&delete p[k]);return Object.assign({full_name:m.full_name,phone:m.phone,dob:m.dob,gender:m.gender,blood_type:'A+',organ_donor:'No',share_data:true},p,{email:u.email})},
  async save(p){const u=await A.user();p=Object.assign({},p);delete p.email;
   if(sb){const r=await sb.from('profiles').upsert(Object.assign({id:u.id},p));if(r.error)throw r.error}else L.s(key('profile'),Object.assign(L.g(key('profile'),{}),p))}};
 
 /* ---------- Generic tables ---------- */
 const tbl=(n,seed)=>({
- async list(){if(sb){const r=await sb.from(n).select('*').order('created_at');return r.data||[]}let v=L.g(key(n),null);if(!v){v=seed?seed():[];L.s(key(n),v)}return v},
+ async list(){if(sb){const r=await sb.from(n).select('*').order('created_at');if(r.error)throw r.error;return r.data||[]}let v=L.g(key(n),null);if(!v){v=seed?seed():[];L.s(key(n),v)}return v},
  async add(row){if(sb){const r=await sb.from(n).insert(row).select().single();if(r.error)throw r.error;return r.data}const v=await this.list();row=Object.assign({id:uid(),created_at:new Date().toISOString()},row);v.push(row);L.s(key(n),v);return row},
  async update(id,p){if(sb){const r=await sb.from(n).update(p).eq('id',id);if(r.error)throw r.error;return}const v=await this.list(),i=v.findIndex(x=>x.id===id);if(i>-1)Object.assign(v[i],p);L.s(key(n),v)}});
 const appts=tbl('appointments',()=>[

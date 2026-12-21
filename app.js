@@ -38,3 +38,6 @@ document.addEventListener('click',e=>{const t=e.target;let el;
  if(t.closest('[data-logout]'))return void DB.auth.signOut().then(()=>location.href='login.html');
  if(el=t.closest('[data-eye]')){const i=el.parentElement.querySelector('input');i.type=i.type==='password'?'text':'password'}
  if(el=t.closest('[data-toast]'))toast(el.dataset.toast)});
+
+/* Koi bhi chhupa hua error screen par dikhao (diagnosis ke liye) */
+window.addEventListener('unhandledrejection',e=>{const r=e.reason;toast('Error: '+((r&&(r.message||r.details))||r))});
