@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Patient Portal | Care Connect</title>
+<style>
+.welcome{display:flex;align-items:center;gap:16px;margin:12px 0 28px;flex-wrap:wrap}.welcome .avatar{width:56px;height:56px;border-radius:8px;font-size:18px}
+.welcome h1{font-size:28px;font-weight:600}.meta{color:var(--muted);font-size:13px;margin-top:4px}.meta b{color:#0B6B45;font-weight:500}.sp{flex:1}
+.quick{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;border-radius:8px;padding:12px 22px;font-weight:600;min-width:150px;min-height:56px}
+.quick.rx{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}.quick.amb2{background:#FFD6D3;color:var(--red)}
+.visit{background:linear-gradient(160deg,#07475A,#05394A);color:#fff;border-radius:10px;padding:32px;margin-bottom:32px}
+.vt{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase}.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#6EF0B4}
+.timer{background:rgba(255,255,255,.1);border-radius:8px;padding:6px 12px}.timer b{color:#6EF0B4;font-weight:600;font-variant-numeric:tabular-nums}
+.doc{display:flex;gap:16px;margin:26px 0 22px}.doc .avatar{width:80px;height:80px;border-radius:6px;font-size:26px;background:linear-gradient(135deg,#7FB5C4,#2B7488)}
+.tag{display:inline-block;background:#1B8A7A;color:#BFFBEA;font-size:12px;font-weight:600;padding:2px 10px;border-radius:4px}.doc h2{font-size:24px;font-weight:600;margin:6px 0 4px}.doc p{color:#8FE9D6;font-size:15px}
+.info{background:rgba(255,255,255,.07);border-radius:8px;padding:24px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:40px}.info small{display:block;font-size:12px;letter-spacing:.8px;color:#A8C7CF;text-transform:uppercase;margin-bottom:8px}.prep{color:#6EF0B4}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.btn.mint{background:#6EF0B4;color:#04503A}.btn.glass{background:rgba(255,255,255,.12)}.nt{font-style:italic;font-size:12px;color:#A8C7CF;margin-top:14px}
+.sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:12px;gap:12px}.sh h2{font-size:20px;font-weight:600}.sh p{color:var(--muted);font-size:13px}.link{color:var(--teal-dark);font-weight:600}
+.vitals{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}.vital{background:#fff;border-radius:8px;padding:20px}
+.vital header{display:flex;justify-content:space-between;align-items:center;color:#4B5D65;margin-bottom:14px}.vi{width:32px;height:32px;border-radius:6px;display:grid;place-items:center}
+.big{font-size:36px;font-weight:600;line-height:1.1}.big small{font-size:12px;font-weight:500;color:var(--muted);margin-left:6px}.vital footer{margin-top:18px}
+.panel{background:#fff;border-radius:8px;padding:24px;margin-bottom:32px}.tabs{display:flex;gap:6px;font-size:13px}.tabs button{padding:6px 14px;border-radius:6px;color:#4B5D65}.tabs button.on{background:var(--tint);color:var(--teal-dark);font-weight:600}
+.appts{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.appt{display:grid;grid-template-columns:2.2fr 1.1fr 1.1fr auto;gap:16px;align-items:center;background:#EEF1FA;border-radius:8px;padding:14px 16px}.appt.live{border-left:4px solid #29B6F6}
+.who{display:flex;gap:14px;align-items:center}.who .avatar{width:48px;height:48px;border-radius:6px;font-size:15px}.who small{display:block;color:var(--muted);font-size:13px;margin-top:2px}.st{margin-left:6px}
+.col small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.col span{font-size:13px;font-weight:500}.col .teal{color:var(--teal)}
+.end{display:flex;align-items:center;gap:10px;justify-content:flex-end;position:relative}.btn.sm{background:#fff;color:var(--teal-dark);font-size:12px;padding:6px 14px;box-shadow:0 1px 2px rgba(0,0,0,.08)}.btn.join{background:#0B5A85;font-size:12px;padding:12px 18px}
+.dots{font-size:18px;padding:0 6px}.pop{position:absolute;right:0;top:100%;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.15);border-radius:8px;z-index:5;padding:6px}.pop button{padding:8px 14px;color:var(--red);font-weight:500;white-space:nowrap}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:16px}th{background:#EEF1FA;font-size:12px;letter-spacing:.8px;color:#4B5D65;text-align:left;padding:14px 16px;text-transform:uppercase}td{padding:18px 16px;border-bottom:1px solid var(--line)}tr:last-child td{border:0}td small{display:block;color:var(--muted);font-size:12px}td.dr{color:var(--teal-dark);font-weight:600}.pdf{background:var(--tint);color:var(--teal-dark);font-weight:600;font-size:12px;border-radius:4px;padding:6px 12px}
+@media(max-width:1100px){.vitals{grid-template-columns:repeat(2,1fr)}.appt{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.vitals{grid-template-columns:1fr}.appt,.info{grid-template-columns:1fr}.panel{overflow-x:auto}table{min-width:520px}}
+</style>
+</head>
+<body data-shell data-nav="home">
+<main>
+<section class="welcome"><div class="avatar" id="wav">&nbsp;</div><div><h1>Welcome back, <span id="nm">...</span></h1><div class="meta"><b>Active</b> &nbsp;&bull;&nbsp; Blood Group: <span id="bg">A+</span></div></div><div class="sp"></div>
+<button class="quick rx" data-go="prescription.html"><span style="color:#0B6B45">&#9679;</span> Active<br>Prescriptions</button><button class="quick amb2" data-ambulance>&#10033; Call Ambulance<br>115</button></section>
+<section class="visit" id="visit"></section>
+<section><div class="sh"><div><h2>Latest Biometric Telemetry</h2><p>Synchronized from Home Care Monitor &bull; Updated 2 hours ago</p></div><button class="link" data-toast="Longitudinal charts are not part of this demo">View Longitudinal Charts &#8599;</button></div>
+<div class="vitals">
+<div class="vital"><header>Blood Pressure<span class="vi" style="background:#CFF7E3;color:#0B6B45">&#9825;</span></header><div class="big">118/76<small>mmHg</small></div><footer><span class="chip g">Optimal</span></footer></div>
+<div class="vital"><header>Resting Heart Rate<span class="vi" style="background:#CDEBFB;color:#0B5A85">&#8767;</span></header><div class="big">72<small>bpm</small></div><footer><span class="chip p">Normal</span></footer></div>
+<div class="vital"><header>Fasting Blood Glucose<span class="vi" style="background:#DDE1F7;color:#44508F">&#9673;</span></header><div class="big">95<small>mg/dL</small></div><footer><span class="chip g">-3.2% vs baseline</span></footer></div>
+<div class="vital"><header>Current Weight<span class="vi" style="background:#DDE1F7;color:#44508F">&#9635;</span></header><div class="big">64.5<small>kg (BMI 21.8)</small></div><footer><span class="chip p">Stable (&plusmn;0.2kg)</span></footer></div></div></section>
+<section class="panel"><div class="sh" style="margin:0"><div><h2>Upcoming Scheduled Appointments</h2><p>Manage appointments, test sessions, and virtual physician consults</p></div><div class="tabs" id="tabs"><button class="on" data-t="all">All</button><button data-t="cancelled">Cancelled</button><button data-t="past">Past</button></div></div><div class="appts" id="appts"></div></section>
+<section class="panel"><div class="sh" style="margin:0"><div><h2>Recent Medical Consultations</h2><p>Verified physician clinical notes and encounter summaries</p></div><button class="link" style="font-size:12px" data-toast="Full history is not part of this demo">Full History</button></div>
+<table><thead><tr><th>Date</th><th>Physician</th><th>Diagnosis / Encounter</th><th>Summary</th></tr></thead><tbody>
+<tr><td>Oct 12, 2026</td><td class="dr">Dr. Masroor Hussain<small>Cardiology</small></td><td>Routine Post-Op Check<small>ICD-10: I25.10</small></td><td><button class="pdf" data-toast="PDF summaries need the records system (not in this demo)">&#11015; PDF</button></td></tr>
+<tr><td>Aug 28, 2026</td><td class="dr">Dr. Michael Vance<small>Internal Medicine</small></td><td>Annual Physical Exam<small>ICD-10: Z00.00</small></td><td><button class="pdf" data-toast="PDF summaries need the records system (not in this demo)">&#11015; PDF</button></td></tr>
+<tr><td>Jun 14, 2027</td><td class="dr">Dr. Sarah Lin, MD<small>Cardiothoracic Surgery</small></td><td>Post-Op Wound Healing<small>Recovery Clearance</small></td><td><button class="pdf" data-toast="PDF summaries need the records system (not in this demo)">&#11015; PDF</button></td></tr></tbody></table></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="config.js"></script><script src="db.js"></script><script src="app.js"></script>
+<script>
+let A=[],tab='all',timer;
+const now=()=>new Date(),live=a=>a.status!=='Cancelled',up=a=>live(a)&&at(a)>=now(),past=a=>live(a)&&at(a)<now();
+const chip=s=>'<span class="chip '+({Confirmed:'g','Checked In':'g','Ready to Connect':'b',Cancelled:'r'}[s]||'p')+' st">&bull; '+esc(s)+'</span>';
+function hero(){clearInterval(timer);const a=A.filter(up).sort((x,y)=>at(x)-at(y))[0],v=document.getElementById('visit');
+ if(!a){v.innerHTML='<span class="pill">No upcoming visit</span><h2 style="margin:20px 0 8px">You have nothing scheduled</h2><p style="color:#A8C7CF;margin-bottom:24px">Book a visit with a specialist in a few clicks.</p><a class="btn mint" href="find-doctors.html">Book Appointment</a>';return}
+ v.innerHTML='<div class="vt"><span class="pill">Upcoming scheduled visit</span><span class="timer">&#9201; Starts in: <b id="cd"></b></span></div><div class="doc"><div class="avatar">'+esc(ini(a.doctor))+'</div><div><span class="tag">'+esc(a.spec)+'</span><h2>'+esc(a.doctor)+'</h2><p>'+esc(a.reason||'Consultation')+'</p></div></div><div class="info"><div><small>Date &amp; Time</small><div>&#128197; '+esc(fmtDay(a.date))+', '+esc(a.time)+'</div></div><div><small>Preparation</small><div class="prep">'+esc(a.prep||'No special preparation')+'</div></div></div><div class="actions"><button class="btn mint" id="ci">&#10003; '+(a.status==='Checked In'?'Checked In':'Check-in Online')+'</button><button class="btn glass" data-go="find-doctors.html">&#128467; Reschedule</button></div><p class="nt">Online check-in closes 15 mins prior</p>';
+ const tick=()=>{let s=Math.max(0,Math.floor((at(a)-now())/1000));const d=Math.floor(s/86400);s%=86400;document.getElementById('cd').textContent=(d?d+'d ':'')+Math.floor(s/3600)+'h '+pad(Math.floor(s%3600/60))+'m '+pad(s%60)+'s'};tick();timer=setInterval(tick,1000);
+ document.getElementById('ci').onclick=async()=>{if(a.status!=='Checked In'){if(at(a)-now()<15*60000){toast('Online check-in has closed. Please check in at the desk.');return}await DB.appts.update(a.id,{status:'Checked In'})}toast('You are checked in');setTimeout(()=>location.href='appointment-status.html?id='+a.id,600)}}
+function list(){const rows=tab==='all'?A.filter(up):tab==='cancelled'?A.filter(a=>!live(a)):A.filter(past);rows.sort((x,y)=>at(x)-at(y));
+ document.querySelector('[data-t=all]').textContent='All ('+A.filter(up).length+')';
+ document.getElementById('appts').innerHTML=rows.length?rows.map((a,i)=>{const tele=a.mode==='Telehealth';return'<div class="appt'+(tele&&live(a)?' live':'')+'"><div class="who"><div class="avatar">'+esc(ini(a.doctor))+'</div><div><b>'+esc(a.doctor)+'</b>'+chip(a.status)+'<small>'+esc(a.spec)+' &bull; '+esc(a.reason||'')+'</small></div></div><div class="col"><small>Date &amp; Time</small><span>'+esc(fmtDay(a.date))+', '+esc(a.time)+'</span></div><div class="col"><small>Modality</small><span class="teal">'+(tele?'&#127909; ':'&#127970; ')+esc(a.place||a.mode)+'</span></div><div class="end">'+(tele&&up(a)?'<button class="btn join" data-join="'+a.id+'">&#127909; Join Video Room</button>':'<button class="btn sm" data-go="appointment-status.html?id='+a.id+'">Details</button>')+(up(a)?'<button class="dots" aria-label="More" data-more="'+a.id+'">&#8942;</button>':'')+'</div></div>'}).join(''):'<div class="empty">No '+(tab==='all'?'upcoming':tab)+' appointments.</div>'}
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));list()};
+document.getElementById('appts').onclick=e=>{const j=e.target.closest('[data-join]'),m=e.target.closest('[data-more]');
+ if(j){const a=A.find(x=>x.id===j.dataset.join);if(at(a)-now()>10*60000)toast('Your video room opens 10 minutes before the visit');else location.href='appointment-status.html?id='+a.id}
+ if(m){document.querySelectorAll('.pop').forEach(p=>p.remove());const p=document.createElement('div');p.className='pop';p.innerHTML='<button>Cancel appointment</button>';m.parentElement.append(p);p.firstChild.onclick=()=>{p.remove();const d=modal('<header><div><h2>Cancel this appointment?</h2><p>You can book a new one any time.</p></div><button class="x" data-close aria-label="Close">\u2715</button></header><footer style="padding-top:24px"><button class="btn ghost" data-close>Keep it</button><button class="btn red" id="yes">Yes, cancel</button></footer>');d.querySelector('#yes').onclick=async()=>{await DB.appts.update(m.dataset.more,{status:'Cancelled'});d.remove();A=await DB.appts.list();hero();list();toast('Appointment cancelled')}}}};
+document.addEventListener('click',e=>{if(!e.target.closest('[data-more]'))document.querySelectorAll('.pop').forEach(p=>p.remove())});
+ME.then(async()=>{const[p,a]=await Promise.all([PROF,DB.appts.list()]);A=a;document.getElementById('nm').textContent=(p.full_name||'there').split(' ')[0];document.getElementById('bg').textContent=p.blood_type||'A+';
+ const w=document.getElementById('wav');if(p.avatar_url&&/^data:image\//.test(p.avatar_url)){w.style.backgroundImage='url('+p.avatar_url+')';w.textContent=''}else w.textContent=ini(p.full_name||'U');hero();list()});
+</script>
+</body>
+</html>

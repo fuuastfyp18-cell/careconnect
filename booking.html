@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Book Appointment | Care Connect</title>
+<style>
+.bk{display:grid;grid-template-columns:1fr 296px;gap:28px;align-items:start}
+.dr{display:flex;gap:16px;align-items:flex-start}.dr .avatar{width:52px;height:82px;border-radius:8px;font-size:18px;border:2px solid #D5DDF5}
+.dr h2{font-size:22px}.dr .chip{margin:8px 0 6px;border-radius:6px;background:#D7EEE3;color:#0B5A3A}
+.price{font-size:22px;font-weight:600;color:var(--teal-dark);margin-top:10px}.price small{font-size:13px;font-weight:400;color:var(--muted)}
+.cap{font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:#4B5D65;margin-bottom:12px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mode{display:flex;gap:14px;align-items:center;text-align:left;padding:16px;border-radius:8px;border:2px solid transparent;background:#F4F6FC}
+.mode[aria-checked=true]{border-color:var(--teal);background:#fff}.mode b{display:block}.mode small{color:var(--muted)}
+.mode .ic{width:40px;height:40px;border-radius:6px;background:#D3ECF7;display:grid;place-items:center}.mode[aria-checked=true] .ic{background:var(--teal);color:#fff}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mn button:disabled{opacity:.3}.mn{display:flex;align-items:center;gap:20px;background:var(--tint);border-radius:6px;padding:8px 16px;font-weight:500}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:18px 0 24px;text-align:left}
+.cal .h{text-align:center;font-size:12px;font-weight:600;color:#4B5D65;letter-spacing:.5px}
+.day{min-height:56px;border-radius:6px;background:#F4F6FC;padding:6px 8px;font-size:12px;display:flex;flex-direction:column;justify-content:space-between}
+.day b{font-size:13px}.day small{color:var(--teal-dark);font-weight:600}
+.day:disabled{background:#F8F8FC;color:#B9C2C8}.day:disabled small{color:#B9C2C8;font-weight:400}
+.day[aria-pressed=true]{background:var(--teal);color:#fff;outline:2px solid var(--teal);outline-offset:2px}.day[aria-pressed=true] small{color:#fff}
+.sess{font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:#4B5D65;margin:18px 0 10px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.slot{height:42px;border-radius:4px;background:#EDF0FB;font-weight:500}.slot[aria-pressed=true]{background:var(--teal);color:#fff}.slot:disabled{background:#F4F6FC;color:#B9C2C8;font-size:12px;line-height:1.2}
+.drop{border:2px dashed #D5DDF0;background:#F4F6FC;border-radius:8px;padding:36px;text-align:center;cursor:pointer;width:100%;display:block}.drop small{color:var(--muted);display:block;margin-top:6px}
+.sum{position:sticky;top:16px;padding:0;overflow:hidden}.sum>header{background:var(--tint);padding:18px 24px}.sum>header small{color:#4B5D65;font-weight:600;letter-spacing:.8px;font-size:12px}.sum>header h2{color:var(--teal-dark)}
+.sum .bd{padding:20px 24px}.box{background:#EEF1FA;border-radius:8px;padding:16px;margin:14px 0;line-height:1.6}.box small{color:var(--muted);display:block}
+.fin{background:#EAF5F1;border-radius:8px;padding:14px;margin-top:8px}.fin div{display:flex;justify-content:space-between;font-size:13px;color:#4B5D65;margin:4px 0}.fin .t{color:var(--ink);font-weight:600;font-size:15px;align-items:center}.fin .t b{font-size:26px;color:var(--teal-dark);font-weight:600}
+@media(max-width:1000px){.bk{grid-template-columns:1fr}.slots{grid-template-columns:repeat(2,1fr)}.modes{grid-template-columns:1fr}.sum{position:static}}
+</style></head><body data-shell data-nav="book">
+<main>
+<nav class="crumbs"><a href="find-doctors.html">Book Appointment</a><span class="sep">/</span><span class="here">Booking Appointment Status</span></nav>
+<div class="bk"><div>
+<section class="card"><div class="dr"><div class="avatar" id="bav">&nbsp;</div><div style="flex:1"><h2 id="bn">&nbsp;</h2><span class="chip" id="bb">Doctor</span><p id="br"></p><p style="margin-top:8px"><b>&#9733; <span id="brat"></span></b><span style="color:var(--muted)" id="brev"></span> &nbsp; &#128737; <span id="by"></span></p><div class="price"><span id="bp"></span> <small>/ session</small></div></div><button class="btn tint" data-go="index.html">&#8644; Back to Patient Portal</button></div>
+<p class="cap" style="margin-top:24px">Select consultation mode</p>
+<div class="modes" id="modes" role="radiogroup"><button class="mode" role="radio" aria-checked="true" data-m="person"><span class="ic">&#127970;</span><span><b>In-Person Hospital Visit</b><small>Wing B &bull; Examination Suite 402</small></span></button><button class="mode" role="radio" aria-checked="false" data-m="tele"><span class="ic">&#127909;</span><span><b>Telehealth Video Call</b><small>Encrypted WebRTC HD Room</small></span></button></div></section>
+<section class="card"><div class="mh"><div><h2>&#9679; Schedule Allocation</h2><p class="sub">Pacific Daylight Time (PDT) &bull; Live provider sync</p></div><div class="mn"><button id="pm" aria-label="Previous month">&lsaquo;</button><span id="mn"></span><button id="nm2" aria-label="Next month">&rsaquo;</button></div></div>
+<div class="cal" id="cal"></div>
+<div class="mh"><b id="sh">Available Time Slots</b><span class="sub" style="margin:0">Duration: 45 min consultation</span></div><div id="slots"></div></section>
+<form class="card" id="intake" novalidate><div class="mh"><h2>&#9679; Clinical Intake &amp; Diagnostic Triage</h2><span class="chip g" style="background:none">&#128274; Protected Health Information (PHI)</span></div>
+<div class="f" style="margin-top:20px"><label for="rs">Primary Reason for Consultation <span class="req">*</span></label><input class="in" id="rs" required placeholder="Type reason"></div>
+<div class="f"><div class="mh"><label for="sy" style="margin:0">Describe Recent Symptoms or Clinical Concerns</label><small class="sub" id="cc" style="margin:0">0 / 500 chars</small></div><textarea class="in" id="sy" rows="4" maxlength="500" placeholder="Describe your symptoms..." style="margin-top:6px"></textarea></div>
+<span class="lbl">Diagnostic Documents &amp; Laboratory Reports (Optional)</span>
+<label class="drop"><input type="file" id="fl" multiple accept=".pdf,.dcm,.jpg,.jpeg,.png" hidden>&#9729;<br><b>Click to upload or drag &amp; drop ECG, Lipid Panel, or Referrals</b><small id="fn">Supported formats: PDF, DICOM, JPEG, PNG up to 25MB each</small></label></form>
+</div>
+<aside class="card sum"><header><small>APPOINTMENT INTENT</small><h2>Booking Summary</h2></header><div class="bd">
+<div style="display:flex;gap:12px;align-items:center"><div class="avatar" id="sav" style="width:40px;height:40px;border-radius:50%">&nbsp;</div><div><b id="sn"></b><br><small style="color:var(--muted)" id="ss"></small></div></div>
+<div class="box"><small>Selected Time Slot</small><b id="sd"></b><small>45-min Clinical Comprehensive</small><br><small>Consultation Location</small><b id="sl"></b><small id="sl2"></small></div>
+<p class="cap">Financial clearance</p>
+<div class="fin"><div><span>Standard Specialist Rate</span><span id="f1"></span></div><div><span>Insurance Direct Benefit</span><span id="f2"></span></div><div class="t"><span>Estimated Patient Due:</span><b id="f3"></b></div></div>
+<button class="btn wide" id="cf" style="margin-top:20px;padding:16px">&#10003; Confirm &amp; Schedule Appointment</button>
+<button class="btn tint wide" id="dr" style="margin-top:12px">&#128278; Save Reservation Draft</button>
+<p class="sub" style="font-size:12px;text-align:center;margin-top:18px">HIPAA Compliant &bull; Free Rescheduling (24h)</p></div></aside>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="config.js"></script><script src="db.js"></script><script src="app.js"></script><script>
+const qs=new URLSearchParams(location.search),today=new Date();today.setHours(0,0,0,0);
+let DOC,MINE=[],view=new Date(today.getFullYear(),today.getMonth(),1),day=null,time=null,mode='In-Person';
+const NS=[0,3,5,4,6,2,8,1],BOOKED=['07:00 PM'],iso=d=>DB.iso(d),$i=id=>document.getElementById(id);
+const SL=[['Morning Session',['09:00 AM','09:30 AM','10:15 AM','11:00 AM']],['Afternoon Session',['02:00 PM','02:45 PM','03:30 PM','04:15 PM']],['Evening Session',['05:30 PM','06:15 PM','07:00 PM']]];
+const slotsFor=dt=>dt<today||dt.getDay()%6===0?0:NS[(dt.getDate()+dt.getMonth()*3)%8];
+const dn=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',year:'numeric'});
+const taken=t=>BOOKED.includes(t)||MINE.some(a=>a.status!=='Cancelled'&&a.date===iso(day)&&a.time===t);
+function pick(){day=null;time=null;for(let d=1;d<=31;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d);if(dt.getMonth()!==view.getMonth())break;if(slotsFor(dt)){day=dt;break}}if(day){const f=SL.flatMap(s=>s[1]).find(t=>!taken(t));time=f||null}}
+function cal(){const y=view.getFullYear(),m=view.getMonth(),lead=(new Date(y,m,1).getDay()+6)%7,cells=Math.ceil((lead+new Date(y,m+1,0).getDate())/7)*7;
+ let h=['MON','TUE','WED','THU','FRI','SAT','SUN'].map(x=>'<div class="h">'+x+'</div>').join('');
+ for(let i=0;i<cells;i++){const dt=new Date(y,m,1-lead+i),inM=dt.getMonth()===m,n=inM?slotsFor(dt):0,sel=day&&iso(dt)===iso(day);
+  h+='<button type="button" class="day" '+(n?'data-d="'+iso(dt)+'"':'disabled')+' aria-pressed="'+!!sel+'"><b>'+dt.getDate()+'</b><small>'+(sel?'Selected':n?n+(n>1?' slots':' slot'):(inM&&dt>=today?'Off':''))+'</small></button>'}
+ $i('cal').innerHTML=h;$i('mn').textContent=view.toLocaleDateString('en-US',{month:'long',year:'numeric'});$i('pm').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1)}
+function slots(){$i('sh').innerHTML=day?'Available Time Slots for <span style="color:var(--teal-dark)">'+esc(dn(day).replace(/, \d{4}/,''))+'</span>':'No available days this month';
+ $i('slots').innerHTML=day?SL.map(s=>'<p class="sess">'+s[0]+'</p><div class="slots">'+s[1].map(t=>taken(t)?'<button class="slot" disabled>'+t+'<br>(Booked)</button>':'<button type="button" class="slot" data-t="'+t+'" aria-pressed="'+(t===time)+'">'+(t===time?'&#10003; ':'')+t+'</button>').join('')+'</div>').join(''):''}
+function sync(){const p=mode==='In-Person';$i('sd').textContent=day&&time?dn(day)+' at '+time:'Choose a date and time';$i('sl').textContent=p?'In-Person Hospital Visit':'Telehealth Video Call';$i('sl2').textContent=p?'Building B \u2022 Examination Suite 402':'Encrypted WebRTC HD Room';
+ const pr=DOC.price||95;$i('f1').textContent='$'+pr.toFixed(2);$i('f2').textContent='-$75.00';$i('f3').textContent='$'+Math.max(pr-75,0).toFixed(2);cal();slots()}
+$i('cal').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;day=new Date(b.dataset.d+'T00:00:00');time=SL.flatMap(s=>s[1]).find(t=>!taken(t))||null;sync()};
+$i('slots').onclick=e=>{const b=e.target.closest('[data-t]');if(b){time=b.dataset.t;sync()}};
+$i('pm').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);pick();sync()};$i('nm2').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);pick();sync()};
+$i('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-checked',x===b));sync()};
+const sy=$i('sy');sy.oninput=()=>$i('cc').textContent=sy.value.length+' / 500 chars';
+let names=[];$i('fl').onchange=e=>{const f=[...e.target.files],big=f.find(x=>x.size>25*1048576);if(big){toast(big.name+' is over 25MB');e.target.value='';return}names=f.map(x=>x.name);$i('fn').textContent=names.length?names.join(', ')+' (file names are saved; uploads need Supabase Storage)':'Supported formats: PDF, DICOM, JPEG, PNG up to 25MB each'};
+$i('dr').onclick=()=>{DB.L.s(DB.k('draft'),{doc:DOC.id,reason:$i('rs').value,sy:sy.value});toast('Reservation draft saved')};
+$i('cf').onclick=async()=>{if(!validate($i('intake'))){toast('Please enter the reason for your consultation');return}if(!day||!time){toast('Please choose a date and an available time');return}
+ const b=$i('cf');b.disabled=true;try{const p=mode==='In-Person',r=await DB.appts.add({doctor:DOC.name,spec:DOC.spec,date:iso(day),time,mode,place:p?'In-Clinic (Suite 402)':'Telehealth Room',status:'Confirmed',reason:$i('rs').value.trim(),symptoms:sy.value.trim(),prep:'',files:names});DB.L.r(DB.k('draft'));toast('Appointment confirmed for '+dn(day)+' at '+time);setTimeout(()=>location.href='appointment-status.html?id='+r.id,1200)}catch(e){b.disabled=false;toast('Could not save the appointment. Please try again.')}};
+ME.then(async()=>{DOC=await DB.doctor(qs.get('doctor')||'sarah-lin')||(await DB.doctors())[0];MINE=await DB.appts.list();
+ $i('bn').textContent=DOC.name;$i('bb').textContent=DOC.female?'Female Doctor':'Doctor';$i('br').textContent=DOC.role;$i('brat').textContent=DOC.rating+' ';$i('brev').textContent='('+DOC.reviews+' reviews)';$i('by').textContent=DOC.yrs+'+ Years Clinical Practice';$i('bp').textContent='$'+(DOC.price||95).toFixed(2);$i('bav').textContent=ini(DOC.name);$i('sav').textContent=ini(DOC.name);$i('sn').textContent=DOC.name;$i('ss').textContent=DOC.spec;
+ const d=DB.L.g(DB.k('draft'),null);if(d&&d.doc===DOC.id){$i('rs').value=d.reason||'';sy.value=d.sy||'';sy.oninput()}
+ pick();sync()});
+</script></body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Appointment Status | Care Connect</title>
+<style>
+.hd{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line)}.hd .avatar{width:64px;height:64px;border-radius:6px;font-size:20px}
+.steps{display:flex;margin-top:28px;list-style:none}.steps li{flex:1;text-align:center;position:relative;font-weight:500;font-size:13px}
+.steps li::before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:2px;background:#C9D2D6}.steps li:first-child::before{display:none}.steps li.done::before,.steps li.cur::before{background:var(--teal)}
+.steps i{position:relative;z-index:1;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;margin:0 auto 10px;background:#fff;border:1px solid #C9D2D6;font-style:normal;font-size:13px}
+.steps .done i{background:var(--teal);color:#fff;border-color:var(--teal)}.steps .cur i{border:2px solid var(--teal);box-shadow:0 0 0 4px #CDEBFB;color:var(--teal-dark);font-weight:600}.steps small{color:var(--muted);font-weight:400}
+table{width:100%;border-collapse:collapse}th{background:#F4F6FC;text-align:left;font-size:12px;letter-spacing:.8px;color:#4B5D65;padding:14px 8px;text-transform:uppercase}td{padding:18px 8px;border-top:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+.tw{overflow-x:auto;padding:0}.tw h2{padding:24px}
+</style></head><body data-shell data-nav="status">
+<main>
+<nav class="crumbs"><a href="index.html">Patient Portal</a><span class="sep">/</span><a href="find-doctors.html">Book Appointment</a><span class="sep">/</span><span class="here">Appointments Status</span></nav>
+<h1 class="title">Appointment Status</h1><p class="sub" style="margin-bottom:24px">Track your upcoming visits, real-time check-in status, and consultation readiness.</p>
+<section class="card" id="top"></section>
+<section class="card tw"><h2>Upcoming Appointments</h2><table><thead><tr><th style="padding-left:24px">Doctor</th><th>Specialty</th><th>Date &amp; Time</th><th>Visit Type</th><th>Status</th><th style="padding-right:24px">Action</th></tr></thead><tbody id="rows"></tbody></table></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="config.js"></script><script src="db.js"></script><script src="app.js"></script><script>
+const qs=new URLSearchParams(location.search),STEP={Booked:1,Confirmed:2,'Checked In':3,'In Consultation':4},now=()=>new Date();let A=[],sel=null;
+const chip=s=>'<span class="chip '+({Confirmed:'b','Checked In':'g',Cancelled:'r'}[s]||'p')+'">&bull; '+esc(s)+'</span>';
+const upc=a=>a.status!=='Cancelled'&&a.date>=DB.iso(now());
+function top(){const a=sel,t=document.getElementById('top');if(!a){t.innerHTML='<p style="padding:8px;color:var(--muted)">No upcoming appointments. <a class="lnk" href="find-doctors.html">Book one</a></p>';return}
+ const s=STEP[a.status]||0,tele=a.mode==='Telehealth';
+ t.innerHTML='<div class="hd"><div class="avatar">'+esc(ini(a.doctor))+'</div><div style="flex:1"><span class="chip b">'+esc(fmtDay(a.date).toUpperCase())+' \u00B7 '+esc(a.time)+'</span> '+chip(a.status)+'<h2 style="margin:6px 0 2px;font-size:24px">'+esc(a.doctor)+'</h2><span style="color:#3B4D55">&#9825; '+esc(a.spec)+'</span></div><button class="btn out" data-toast="'+esc(a.place||a.mode)+'">'+(tele?'&#127909; Telehealth meeting':'&#127970; In-Person meeting')+'</button><button class="btn" data-go="find-doctors.html">&#128467; Reschedule</button></div><ol class="steps">'+['Booked','Confirmed','Checked In','In Consultation'].map((n,i)=>'<li class="'+(i+1<s?'done':i+1===s?'cur':'')+'"><i>'+(i+1<s?'&#10003;':i+1)+'</i>'+(i+1)+'. '+n+(i===3&&s<4?'<br><small>Upcoming</small>':'')+'</li>').join('')+'</ol>'}
+function rows(){const r=A.filter(upc).sort((x,y)=>at(x)-at(y));document.getElementById('rows').innerHTML=r.length?r.map(a=>'<tr><td style="padding-left:24px">'+esc(a.doctor)+'</td><td>'+esc(a.spec)+'</td><td>'+esc(fmtDay(a.date))+', '+esc(a.time)+'</td><td>'+(a.mode==='Telehealth'?'&#127909; Telehealth':'&#127970; In-Person')+'</td><td>'+chip(a.status)+'</td><td style="padding-right:24px"><button class="lnk" data-v="'+a.id+'">View Status</button></td></tr>').join(''):'<tr><td colspan="6" style="padding:24px;color:var(--muted)">No upcoming appointments.</td></tr>'}
+document.getElementById('rows').onclick=e=>{const b=e.target.closest('[data-v]');if(b){sel=A.find(a=>a.id===b.dataset.v);top();scrollTo({top:0,behavior:'smooth'})}};
+ME.then(async()=>{A=await DB.appts.list();sel=A.find(a=>a.id===qs.get('id'))||A.filter(upc).sort((x,y)=>at(x)-at(y))[0]||null;top();rows()});
+</script></body></html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Create Account | Care Connect</title></head><body data-public>
+<div class="auth-wrap"><aside class="auth-hero"><span class="tag">&#9679; PATIENT REGISTRATION</span><img src="logo.png" alt="Care Connect"><p>Fast, secure access to telehealth visits, prescriptions, and your medical records.</p></aside>
+<main class="auth-form"><div>
+<h1>Create your account</h1>
+<form id="f" novalidate>
+<div class="f"><label for="n">Full Name <span class="req">*</span></label><input class="in" id="n" required placeholder="Enter Full Name" autocomplete="name"><span class="hint">As it appears on official ID and on medical records</span></div>
+<div class="f"><label for="m">Mobile Number <span class="req">*</span></label><input class="in" id="m" type="tel" required data-pattern="^\+?[\d\s()-]{7,}$" data-msg="Enter a valid mobile number" placeholder="Enter Your Mobile No" autocomplete="tel"></div>
+<div class="f"><label for="e">Email Address <span class="req">*</span></label><input class="in" id="e" type="email" required placeholder="Enter your Email Address" autocomplete="email"></div>
+<div class="f"><label for="p">Strong Password <span class="req">*</span></label><div class="iw" style="position:relative"><input class="in" id="p" type="password" required minlength="8" style="padding-left:14px;background:var(--tint)" placeholder="Create a strong password (8+ characters)" autocomplete="new-password"><button type="button" class="eye" data-eye aria-label="Show password" style="position:absolute;right:12px;top:10px">&#128065;</button></div></div>
+<div class="grid2"><div class="f"><label for="d">Date of Birth <span class="req">*</span></label><input class="in" id="d" type="date" required max="2026-12-19"></div>
+<div class="f"><label for="g">Gender <span class="req">*</span></label><select class="in" id="g" required><option value="">Select gender</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select></div></div>
+<div class="f"><span class="lbl">Do you have a working camera, microphone, and stable internet connection for your video visit? <span class="req">*</span></span><div class="opt2"><label><input type="radio" name="cam" required> Yes, ready to go</label><label><input type="radio" name="cam"> Need help testing my setup</label></div></div>
+<div class="note" style="margin:8px 0 16px">&#128274; Your data is 256-bit SSL/HTTPS encrypted and kept strictly confidential under HIPAA &amp; data-protection standards.</div>
+<div class="f"><label class="ck" style="font-weight:400"><input type="checkbox" required> I agree to the <a class="lnk" href="#" data-toast="Terms of Use (demo)">Terms of Use</a> and <a class="lnk" href="#" data-toast="Privacy Policy (demo)">Privacy Policy</a>. <span class="req">*</span></label></div>
+<label class="ck"><input type="checkbox"> Send me optional SMS/Email appointment reminders and health updates.</label>
+<button class="btn">Create Patient Account &rarr;</button>
+</form>
+<p style="text-align:center;margin-top:18px;color:var(--muted)">Already registered? <a class="lnk" href="login.html">Log in</a></p>
+</div></main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="config.js"></script><script src="db.js"></script><script src="app.js"></script><script>
+$('#f').addEventListener('submit',async e=>{e.preventDefault();if(!validate(e.target))return;const b=$('.btn',e.target);b.disabled=true;
+ const cam=$('input[name=cam]:checked').closest('label').textContent.trim();
+ const r=await DB.auth.signUp({full_name:$('#n').value.trim(),phone:$('#m').value.trim(),email:$('#e').value.trim(),password:$('#p').value,dob:$('#d').value,gender:$('#g').value,camera:cam});
+ b.disabled=false;if(r.error){toast(r.error.message);return}toast('Account created!');setTimeout(()=>location.href='login.html?'+(DB.live&&r.confirm?'confirm=1':'registered=1'),700)});
+</script>
+</body>
+</html>
